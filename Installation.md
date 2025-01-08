@@ -1,4 +1,22 @@
+## Open Azure Cloud Shell
+
 We highly recommend using the Azure Cloud Shell to run Terraform. It's preinstalled and you are already authenticated.
+Signin to the [Azure portal](https://portal.azure.com) and start the Azure Cloud Shell. At the first launch you have to select Bash or PowerShell. Select the environment which you feel more comfortable with. When in doubt, always choose PowerShell.
+
+![image](https://github.com/user-attachments/assets/19ab524c-6d57-44b3-bd50-d4c5413dac0a)
+
+## Get myWorkID
+
+Download the latest release of [myWorkID](https://github.com/glueckkanja/my-work-id/releases) and upload the zip file to you Azure Cloud Shell environment.
+
+![image](https://github.com/user-attachments/assets/4a4cb9ec-5869-4ba4-91ec-d9704c88df2b)
+
+Clone the repository using git.
+
+```powershell
+git clone https://github.com/glueckkanja/my-work-id
+cd my-work-id/terraform
+```
 
 ## Terraform Backend
 
