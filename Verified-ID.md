@@ -14,7 +14,7 @@ As part of the terraform deployment a Key Vault is created. You must add two sec
 | VerifiedId-DecentralizedIdentifier | [Decentralized identifier (DID) of your tenant](https://entra.microsoft.com/#view/Microsoft_AAD_DecentralizedIdentity/IssuerSettingsBlade) |
 | VerifiedId-JwtSigningKey | Random Signing Key - Optional, will be auto generated if not set |
 
-### Entra Custom security attributes
+## Entra Custom security attributes
 
 The custom security attributes are used to store the last verification date.
 
@@ -31,7 +31,7 @@ Your users needs to be assigned the role "Attribute Definition Administrator" to
    Allow multiple values to be assigned: **No** \
    Only allow predefined values to be assigned: **No**
 
-### Assign read permission for the service desk
+## Assign read permission for the service desk
 
 To allow the service desk to actually read this information you must assign them the **Attribute Assignment Reader** on this attribute.
 
