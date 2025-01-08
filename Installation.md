@@ -1,8 +1,8 @@
-How to install MyWorkID
+We highly recommend using the Azure Cloud Shell to run Terraform. It's preinstalled and you are already authenticated.
 
 ## Terraform Backend
 
-To deploy the required resources in your tenant we use Terraform. One of the requirements to do this in a safe and repeatable way is to create a Terraform backend storage.
+To deploy the required resources in your tenant you must use Terraform. One of the requirements to do this in a safe and repeatable way is to create a Terraform backend storage. This will store all configuration settings for you, making it easier to run an update in a few month, without recreating all settings again. For this you need to create an Azure Storage account to store the data.
 
 1. Create a new Storage Account
 1. Create a container within the Storage Account
@@ -10,10 +10,28 @@ To deploy the required resources in your tenant we use Terraform. One of the req
 1. Create the backend.tf file according to the example, but replace the values with the ones from your environment.
 1. Run `terraform init`
 
-If you don't create a backend.tf file the configuration will be safed locally on the executing machine. Make sure to back it up somewhere safe. You can migrate this to an Azure storage account later on as well.
+If you don't create a backend.tf file the configuration will be saved locally on the executing machine. Make sure to back it up somewhere safe. You can migrate this to an Azure storage account later on as well.
 
 ## Terraform Configuration
 
-Create a file named tenantname_config.auto.tfvars and add the configuration from this example. Modify the variables to match your environment.
+Create a file named tenantname_config.auto.tfvars and add the configuration from this example. Modify the variables to match **your** environment.
+
+### Sample
+
+```
+tenant_id                                        = "YOUR-TENANT-ID"
+subscription_id                                  = "YOUR-SUBSCRIPTION-ID"
+resource_group_name                              = "rg-myworkid"
+resource_location                                = "germanywestcentral"
+api_name                                         = "myworkid"
+dismiss_user_risk_auth_context_id                = "c1"
+generate_tap_auth_context_id                     = "c1"
+reset_password_auth_context_id                   = "c1"
+binaries_zip_path                                = "/home/cloud/PATH-TO-MYWORKID.zip"
+verified_id_jwt_signing_key_secret_name          = "VerifiedId-JwtSigningKey"
+verified_id_decentralized_identifier_secret_name = "VerifiedId-DecentralizedIdentifier"
+verified_id_verify_security_attribute_set        = "myWorkID"
+verified_id_verify_security_attribute            = "lastVerifiedIdFaceCheck"
+```
 
 Run `terraform apply`. Review the proposed changes and approve them by typing yes and press enter to start the installation.
