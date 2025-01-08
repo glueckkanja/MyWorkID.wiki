@@ -1,3 +1,7 @@
+## Entra ID Conditional Access
+
+TODO
+
 ## Entra ID Delegated Permissions
 
 After the initial setup is done you must grant the required permissions to the Application registrations in Entra ID. 
