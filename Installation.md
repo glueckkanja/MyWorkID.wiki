@@ -28,7 +28,9 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 1. Create the backend.tf file according to the example, but replace the values with the ones from your environment.
 1. Run `terraform init`
 
-If you don't create a backend.tf file the configuration will be saved locally on the executing machine. Make sure to back it up somewhere safe. You can migrate this to an Azure storage account later on as well.
+> [!CAUTION]
+> If you don't create a backend.tf file the configuration will be saved locally on the executing machine.
+> Make sure to back it up somewhere safe as this state is required for future updates.
 
 ## Terraform Configuration
 
