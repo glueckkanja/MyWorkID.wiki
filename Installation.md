@@ -34,24 +34,33 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 
 ## Terraform Configuration
 
-Create a file named tenantname_config.auto.tfvars and add the configuration from this example. Modify the variables to match **your** environment.
+Copy the **sample_config.tfvars** to to e.g. **tenantname_config.tfvars** and change the configuration as needed.
 
-### Sample
+> [!IMPORTANT]
+> Modify the variables to match **your** environment.
 
-```
-tenant_id                                        = "YOUR-TENANT-ID"
-subscription_id                                  = "YOUR-SUBSCRIPTION-ID"
-resource_group_name                              = "rg-myworkid"
-resource_location                                = "germanywestcentral"
-api_name                                         = "myworkid" # Must be globally unique
-dismiss_user_risk_auth_context_id                = "c1"
-generate_tap_auth_context_id                     = "c1"
-reset_password_auth_context_id                   = "c1"
-binaries_zip_path                                = "/home/cloud/PATH-TO-MYWORKID.zip"
-verified_id_jwt_signing_key_secret_name          = "VerifiedId-JwtSigningKey"
-verified_id_decentralized_identifier_secret_name = "VerifiedId-DecentralizedIdentifier"
-verified_id_verify_security_attribute_set        = "myWorkID"
-verified_id_verify_security_attribute            = "lastVerifiedIdFaceCheck"
-```
+### Settings
+
+| Parameter                                        | Description                                                                                                                                  | Default Value            |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| tenant_id                                        | Your tenant id                                                                                                                               |                          |
+| subscription_id                                  | Subscription Id to host myWorkID                                                                                                             |                          |
+| resource_group_name                              | Resource Group to host myWorkID                                                                                                              | rg-myWorkID              |
+| resource_location                                | Location to host myWorkID                                                                                                                    | westeurope               |
+| api_name                                         | Name of the AppService that hosts the api. Note this has to be **globally** unique.                                                          |                          |
+| backed_appreg_name                               |                                                                                                                                              | ar-myWorkID-backend      |
+| frontend_appreg_name                             |                                                                                                                                              | ar-myWorkID-frontend     |
+| dismiss_user_risk_auth_context_id                | AuthContext Id configured that is challenged for the dismissUser action                                                                      | c1                       |
+| generate_tap_auth_context_id                     | AuthContext Id configured that is challenged for the generateTAP action                                                                      | c1                       |
+| reset_password_auth_context_id                   | AuthContext Id configured that is challenged for the resetPassword action                                                                    | c1                       |
+| skip_actions_requiring_global_admin              | Skip actions that require global admin permissions. If set to true you will have to set some settings, like the permission grants, manually. | false                    |
+| binaries_zip_path                                | Full path where binaries are located.                                                                                                        |                          |
+| verified_id_jwt_signing_key_secret_name          | KeyVault secret name for the signing key of the jwt used int the verifiedId callback                                                         | VerifiedId-JwtSigningKey |
+| verified_id_decentralized_identifier_secret_name | KeyVault secret name for the [decentralized identifier]((https://learn.microsoft.com/en-us/entra/verified-id/verifiable-credentials-configure-verifier#gather-tenant-details-to-set-up-your-sample-application)) of the tenant                                                                          | VerifiedId-DecentralizedIdentifier   |
+| verified_id_verify_security_attribute_set        | The name of the custom security attribute set where the last verified date should be stored.                                                 | myWorkID                 |
+| verified_id_verify_security_attribute            | The name of the custom security attribute where the last verified date should be stored.                                                     | lastVerifiedFaceCheck    |
+
+> [!CAUTION]
+> If **skip_actions_requiring_global_admin** ever was set to **false** a change to **true** will result in the previously set permissions being removed.
 
 Run `terraform apply`. Review the proposed changes and approve them by typing yes and press enter to start the installation.
