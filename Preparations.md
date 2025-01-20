@@ -12,7 +12,7 @@ myWorkID uses [Entra Conditional Access authentication context](https://learn.mi
 ## Entra ID - Groups
 
 > [!NOTE]
-> This step is optional and only necessary if you don't want to create the groups automatically
+> This step is **optional** and only necessary if you don't want to create the groups automatically
 
 To map the created app roles to users it is required to use security groups in Entra ID. This way you can define which users can execute which action in myWorkID.
 
