@@ -36,4 +36,4 @@ Your users needs to be assigned the role "Attribute Definition Administrator" to
 To allow the service desk to actually read this information you must assign them the **Attribute Assignment Reader** on this attribute.
 
 1. Select **Roles and administrators** in the context of the attribute set **myWorkID**
-1. **Add assignments** and select the appropriate security group. This group must have the flag "Microsoft Entra roles can be assigned to the group** enabled
+1. **Add assignments** and select the appropriate security group. This group must have the flag **Microsoft Entra roles can be assigned to the group** enabled
