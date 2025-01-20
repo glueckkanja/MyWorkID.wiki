@@ -14,7 +14,9 @@ myWorkID uses [Entra Conditional Access authentication context](https://learn.mi
 > [!NOTE]
 > This step is optional and only necessary if you don't want to create the groups automatically
 
-To map the created app roles it is recommended to use security groups in Entra ID. This way you can define which users can execute which action in myWorkID
+To map the created app roles to users it is required to use security groups in Entra ID. This way you can define which users can execute which action in myWorkID.
+
+The following groups are required:
 
 * sec - myWorkID - Password Reset
 * sec - myWorkID - Create TAP
