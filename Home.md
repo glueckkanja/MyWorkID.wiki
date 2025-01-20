@@ -6,4 +6,4 @@ Welcome to the myWorkID repository. Please refer to this documentation when you 
 1. [Optional: Verified ID](https://github.com/glueckkanja/my-work-id/wiki/Verified-ID)
 1. [Final setup steps](https://github.com/glueckkanja/my-work-id/wiki/Final-steps)
 
-If you need additional, paid, setup support please contact XYZ@glueckkanja.com
+If you need additional, paid, setup support please contact sales@glueckkanja.com
