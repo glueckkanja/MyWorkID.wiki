@@ -1,3 +1,4 @@
+### [Home](https://github.com/glueckkanja/my-work-id/wiki/)
 ### [Preparations](https://github.com/glueckkanja/my-work-id/wiki/Preparations)
 ### [Installation](https://github.com/glueckkanja/my-work-id/wiki/Installation)
 ### [Optional: Custom domain](https://github.com/glueckkanja/my-work-id/wiki/Custom-Domain)
