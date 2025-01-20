@@ -34,10 +34,10 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 
 ## Terraform Configuration
 
-Copy the **sample_config.tfvars** to to e.g. **tenantname_config.tfvars** and change the configuration as needed.
-
+1. Copy the **sample_config.tfvars** to to e.g. **tenantname_config.tfvars** and change the configuration as needed.
 > [!IMPORTANT]
 > Modify the variables to match **your** environment.
+2. Run `terraform apply`. Review the proposed changes and approve them by typing yes and press enter to start the installation.
 
 ### Settings
 
@@ -63,4 +63,3 @@ Copy the **sample_config.tfvars** to to e.g. **tenantname_config.tfvars** and ch
 > [!CAUTION]
 > If **skip_actions_requiring_global_admin** ever was set to **false** a change to **true** will result in the previously set permissions being removed.
 
-Run `terraform apply`. Review the proposed changes and approve them by typing yes and press enter to start the installation.
