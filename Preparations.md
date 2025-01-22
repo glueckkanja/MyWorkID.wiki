@@ -25,4 +25,4 @@ The following groups are required:
 * sec - myWorkID - Validate Identity
 
 
-Next step: [Installation](./wiki/Installation)
+Next step: [Installation](./Installation)
