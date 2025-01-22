@@ -37,3 +37,5 @@ To allow the service desk to actually read this information you must assign them
 
 1. Select **Roles and administrators** in the context of the attribute set **myWorkID**
 1. **Add assignments** and select the appropriate security group. This group must have the flag **Microsoft Entra roles can be assigned to the group** enabled
+
+**Next step: [Final setup steps](./Final-steps)**
