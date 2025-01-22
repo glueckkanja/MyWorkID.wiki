@@ -28,6 +28,24 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 1. Assign your user the Azure role **Storage Table Data Contributor** on the scope of the storage account
 1. Switch to the Cloud Shell
 1. Create a backend.tf file according to the example, but replace the values with the ones from your environment.
+   ```sh
+   touch backend.tf
+   ```
+   Use either `code` or `vi` to edit the file.
+   ```tf
+   # This backend config is an example. Modify it to match you environment
+   terraform {
+     backend "azurerm" {
+       tenant_id            = "YOUR-TENANTID"
+       subscription_id      = "YOUR-SUBSCRIPTIONID"
+       resource_group_name  = "rg-myworkid-terraform"
+       storage_account_name = "YOUR_STORAGEACCOUNTNAME"
+       container_name       = "YOUR-STORAGECONTAINERNAME"
+       key                  = "prod.terraform.tfstate"
+       use_azuread_auth     = true
+     }
+   }
+   ```
 1. Run `terraform init`
 
 > [!CAUTION]
