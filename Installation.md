@@ -26,7 +26,8 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 1. Create a new locally-redundant Storage Account. The name must be globally unique.
 1. Create a container within the Storage Account (e.g. **myworkid**)
 1. Assign your user the Azure role **Storage Table Data Contributor** on the scope of the storage account
-1. Create the backend.tf file according to the example, but replace the values with the ones from your environment.
+1. Switch to the Cloud Shell
+1. Create a backend.tf file according to the example, but replace the values with the ones from your environment.
 1. Run `terraform init`
 
 > [!CAUTION]
