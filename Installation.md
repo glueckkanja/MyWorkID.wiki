@@ -51,6 +51,10 @@ To deploy the required resources in your tenant you must use Terraform. One of t
    ```
 1. Run `terraform init`
 
+> [!IMPORTANT]
+> Should you receive a permission error please close the Cloud Shell refresh your credentials. (e.g. logout and login again)
+
+
 > [!CAUTION]
 > If you don't create a backend.tf file the configuration will be saved locally on the executing machine.
 > Make sure to back it up somewhere safe as this state is required for future updates.
