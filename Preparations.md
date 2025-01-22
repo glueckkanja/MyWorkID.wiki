@@ -23,3 +23,6 @@ The following groups are required:
 * sec - myWorkID - Create TAP
 * sec - myWorkID - Dismiss User Risk
 * sec - myWorkID - Validate Identity
+
+
+Next step: [Installation](./wiki/Installation)
