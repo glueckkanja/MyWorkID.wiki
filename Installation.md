@@ -63,3 +63,4 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 > [!CAUTION]
 > If **skip_actions_requiring_global_admin** ever was set to **false** a change to **true** will result in the previously set permissions being removed.
 
+**Next step: [Custom Domain](./Custom-Domain)**
