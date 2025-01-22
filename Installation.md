@@ -54,7 +54,6 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 > [!IMPORTANT]
 > Should you receive a permission error please close the Cloud Shell refresh your credentials. (e.g. logout and login again)
 
-
 > [!CAUTION]
 > If you don't create a backend.tf file the configuration will be saved locally on the executing machine.
 > Make sure to back it up somewhere safe as this state is required for future updates.
@@ -89,5 +88,13 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 
 > [!CAUTION]
 > If **skip_actions_requiring_global_admin** ever was set to **false** a change to **true** will result in the previously set permissions being removed.
+
+#### Troubleshooting
+
+If you already have an existing resource group and can't create a new one with terraform please run the following command to import the existing resource group into the terraform configuration
+
+```bash
+terraform import "azurerm_resource_group.main" "/subscriptions/YOURSUBSCRIPTIONID/resourceGroups/YOUR-RESOURCEGROUPNAME
+```
 
 **Next step: [Custom Domain](./Custom-Domain)**
