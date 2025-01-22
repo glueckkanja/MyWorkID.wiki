@@ -15,7 +15,7 @@ Clone the repository using git.
 
 ```powershell
 git clone https://github.com/glueckkanja/my-work-id
-cd my-work-id/terraform
+cd ~/my-work-id/terraform
 ```
 
 ## Terraform Backend
@@ -26,7 +26,10 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 1. Create a new locally-redundant Storage Account. The name must be globally unique.
 1. Create a container within the Storage Account (e.g. **myworkid**)
 1. Assign your user the Azure role **Storage Table Data Contributor** on the scope of the storage account
-1. Switch to the Cloud Shell
+1. Open to the Cloud Shell and switch to terraform directory
+   ```
+   cd ~/my-work-id/terraform
+   ```
 1. Create a backend.tf file according to the example, but replace the values with the ones from your environment.
    ```sh
    touch backend.tf
