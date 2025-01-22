@@ -23,8 +23,8 @@ cd my-work-id/terraform
 To deploy the required resources in your tenant you must use Terraform. One of the requirements to do this in a safe and repeatable way is to create a Terraform backend storage. This will store all configuration settings for you, making it easier to run an update in a few month, without recreating all settings again. For this you need to create an Azure Storage account to store the data.
 
 1. Create a Resource Group to store the terraform configuration (e.g. **rg-myworkid-terraform**)
-1. Create a new locally-redundant Storage Account
-1. Create a container within the Storage Account
+1. Create a new locally-redundant Storage Account. The name must be globally unique.
+1. Create a container within the Storage Account (e.g. **myworkid**)
 1. Assign your user the appropriate permissions on the storage account (e.g. Storage Table Data Contributor)
 1. Create the backend.tf file according to the example, but replace the values with the ones from your environment.
 1. Run `terraform init`
