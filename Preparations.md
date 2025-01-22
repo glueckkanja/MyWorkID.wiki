@@ -3,7 +3,7 @@
 myWorkID uses [Entra Conditional Access authentication context](https://learn.microsoft.com/en-us/entra/identity-platform/developer-guide-conditional-access-authentication-context) to protect the high privileged actions users can execute. This allows you to enforce additional security measures like phishing resistant authentication methods or a compliant network location before such an action is executed
 
 1. Open the Entra portal and select [Authentication contexts](https://entra.microsoft.com/#view/Microsoft_AAD_ConditionalAccess/AuthenticationContextBlade)
-1. Create a new Authentication Context or decide which one you want to enforce when a users is accessing the  MyWorkID website. You can even go so far and require different authentication context per action. But we recommend to start with a single authentication context for all three privileged actions.
+1. Create a new Authentication Context or decide which one you want to enforce when a users is accessing the  MyWorkID website. You can even go so far and require different authentication context per action. But we recommend to start with a single authentication context for all three privileged actions. \
    Example name: **RequirePhishingResistantAuthentication**
 
 * Reset password
