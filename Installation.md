@@ -25,7 +25,7 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 1. Create a Resource Group to store the terraform configuration (e.g. **rg-myworkid-terraform**)
 1. Create a new locally-redundant Storage Account. The name must be globally unique.
 1. Create a container within the Storage Account (e.g. **myworkid**)
-1. Assign your user the Azure role **Storage Table Data Contributor** on the scope of the storage account
+1. Assign your user the Azure role **Storage Blob Data Owner** on the scope of the storage account
 1. Open to the Cloud Shell and switch to the terraform directory
    ```
    cd ~/my-work-id/terraform
