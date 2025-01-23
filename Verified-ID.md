@@ -25,7 +25,7 @@ Your users needs to be assigned the role "Attribute Definition Administrator" to
    Attribute set name: **myWorkID** \
    Description: **Verify personeel through MyWordID**
 1. Select the newly created attribute set and **Add attribute** \
-   Attribute name: **lastVerifiedIdFaceCheck** \
+   Attribute name: **lastVerifiedFaceCheck** \
    Description: **The last time when the person has verified itself**
    Data type: **string** \
    Allow multiple values to be assigned: **No** \
