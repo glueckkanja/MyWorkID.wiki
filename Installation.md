@@ -79,6 +79,7 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | dismiss_user_risk_auth_context_id                | AuthContext Id configured that is challenged for the dismissUser action                                                                      | c1                       |
 | generate_tap_auth_context_id                     | AuthContext Id configured that is challenged for the generateTAP action                                                                      | c1                       |
 | reset_password_auth_context_id                   | AuthContext Id configured that is challenged for the resetPassword action                                                                    | c1                       |
+| skip_creation_backend_access_groups | Skip the creation of Entra ID security groups | false |
 | skip_actions_requiring_global_admin              | Skip actions that require global admin permissions. If set to true you will have to set some settings, like the permission grants, manually. | false                    |
 | binaries_zip_path                                | Full path where binaries are located.                                                                                                        |                          |
 | verified_id_jwt_signing_key_secret_name          | KeyVault secret name for the signing key of the jwt used int the verifiedId callback                                                         | VerifiedId-JwtSigningKey |
