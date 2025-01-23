@@ -60,7 +60,7 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 
 ## Terraform Configuration
 
-1. Copy the **sample_config.tfvars** to to e.g. **tenantname_config.tfvars** and change the configuration as needed.
+1. Copy the **config.auto.tfvars.sample** to to e.g. **config.auto.tfvars** and change the configuration as needed.
 > [!IMPORTANT]
 > Modify the variables to match **your** environment.
 2. Run `terraform apply`. Review the proposed changes and approve them by typing yes and press enter to start the installation.
