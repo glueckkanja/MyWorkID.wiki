@@ -12,10 +12,10 @@ Search for "ar-myWorkID-frontend" and grant admin consent.
 
 Select the "ar-myWorkID-backend" in the Enterprise Applications, "Users and groups" and assign the security groups created earlier to the respective roles.
 
-sec - MyWorkID - Password Reset
-sec - MyWorkID - Create TAP
-sec - MyWorkID - Dismiss User Risk
-sec - MyWorkID - Validate Identity
+* sec - MyWorkID - Password Reset
+* sec - MyWorkID - Create TAP
+* sec - MyWorkID - Dismiss User Risk
+* sec - MyWorkID - Validate Identity
 
 ## Company Branding
 
