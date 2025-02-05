@@ -49,3 +49,21 @@ This policy will require phishing-resistant authentication methods to sign-in to
 1. Select **Create** to create to enable your policy.
 
 After administrators confirm the settings using [report-only mode](howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
+
+## Authentication Context (optional)
+As already mentoined, myWorkID supports integration to trigger Conditional Access Policies based on the various authentication context for self service requests in the portal (e.g., request Temporary Access Pass and performing User Verificiation). Design your own policies based on organizational or security requirements. For example, require compliant device for requesting Tempoary Access Pass or dismiss user risk).
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
+1. Browse to **Protection** > **Conditional Access** > **Policies**.
+1. Select **New policy**.
+1. Give your policy a name, for example _"Require compliant device for create TAP in myWorkId"_
+1. Under **Assignments**, select **Users or workload identities**.
+   1. Under **Include**, select **All users**.
+1. Under **Target resources** > **Authentication Context** (instead of default, **Resources (formerly cloud apps)**)
+   1. Select the authentication contexts the policy should apply to, in this example: Create TAP
+   ![image](https://github.com/user-attachments/assets/ed11e39e-b663-4673-b2dd-35d7d71dbb70)
+1. Under **Access controls** > **Grant**.
+   1. Select **Require device to be marked as compliant**.
+   1. Select **Select**.
+1. Confirm your settings and set **Enable policy** to **Report-only**.
+1. Select **Create** to create to enable your policy.
