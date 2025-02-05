@@ -1,0 +1,51 @@
+We recommend to configure the following Conditional Access Policies to integrate myWorkID into the automated response of Microsoft Entra ID Protection and enforce authentication by phishing-resistant authentication method for a strong security baseline of self-services of the user identitiy.
+
+_Caution: Make sure you have excluded emergency access accounts (Break Glass), On-Premises Synchronization Accounts and other user accounts which should be not applied to your Conditional Access baseline. Make sure, the described policies will be evaluated first as part of report-only mode and consider a staged deployment._
+
+## Block all access except to myWorkID when User Risk is High
+This policy will allow to block any cloud resource for a risky user but offers the opportunity to remediate the risk by using myWorkId.
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
+1. Browse to **Protection** > **Conditional Access** > **Policies**.
+1. Select **New policy**.
+1. Give your policy a name, for example _"Block all access except to myWorkID when User Risk is High"_
+1. Under **Assignments**, select **Users or workload identities**.
+   1. Under **Include**, select **All users**.
+   1. Under **Exclude**, select **Users and groups** and choose your organization's emergency access or any other service accounts which must be excluded from user baseline policies.
+1. Under **Target resources** > **Resources (formerly cloud apps)** > **Include**, select **All resources (formerly 'All cloud apps')**.
+   1. Switch to **Exclude**, choose **Select resources** and click on **Select** to choose the myWorkID WebApp frontend app (Default name: ar-myWorkID-frontend)
+1. Under **Conditions** > **Sign-in risk**, set **Configure** to **Yes**. 
+   1. Under **Select the sign-in risk level this policy will apply to**, select **High**. This would be our general advice and might be different for each organization or use case.
+   1. Select **Done**.
+
+   <img width="1053" alt="image" src="https://github.com/user-attachments/assets/47531e61-a236-4009-9cae-6703d61c048e" />
+1. Under **Access controls** > **Grant**, select **Block access**.
+   <img width="1053" alt="image" src="https://github.com/user-attachments/assets/70374614-d135-4f8e-bb7d-2b672083e96d" />
+1. Confirm your settings and set **Enable policy** to **Report-only**.
+1. Select **Create** to create to enable your policy.
+
+After administrators confirm the settings using [report-only mode](howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
+
+## Require unphishable authentication method for myWorkID
+This policy will require phishing-resistant authentication methods to sign-in to myWorkID.
+
+1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
+1. Browse to **Protection** > **Conditional Access** > **Policies**.
+1. Select **New policy**.
+1. Give your policy a name, for example: _"Require unphishable authentication method for myWorkID"_
+1. Under **Assignments**, select **Users or workload identities**.
+   1. Under **Include**, select **All users**.
+   > [!TIP]
+   > We are not recommending to exclude your organization's emergency access or any other service accounts from this policy. They should be not in scope of using myWorkID.
+1. Under **Target resources** > **Resources (formerly cloud apps)** > **Include**, select **Select resources**.
+   1. Click on **Select** to choose the myWorkID WebApp frontend app (Default name: ar-myWorkID-frontend)
+   <img width="1053" alt="image" src="https://github.com/user-attachments/assets/2fb9866b-7474-447f-89ee-eadbe0e7dd09" />
+1. Under **Access controls** > **Grant**, select **Grant access**.
+   1. Select **Require authentication strength**, then select the built-in **Phishing-resistant MFA** from the list.
+   1. Select **Select**.
+   <img width="1053" alt="image" src="https://github.com/user-attachments/assets/f450f026-8caa-44c7-bd0d-3bef5179d884" />
+
+1. Confirm your settings and set **Enable policy** to **Report-only**.
+1. Select **Create** to create to enable your policy.
+
+After administrators confirm the settings using [report-only mode](howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
