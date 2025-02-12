@@ -1,7 +1,7 @@
 We recommend to configure the following Conditional Access Policies to integrate myWorkID into the automated response of Microsoft Entra ID Protection and enforce authentication by phishing-resistant authentication method for a strong security baseline of self-services of the user identitiy.
 
 > [!CAUTION]
-> Make sure you have excluded emergency access accounts (Break Glass), On-Premises Synchronization Accounts and other user accounts which should be not applied to your Conditional Access baseline. Make sure, the described policies will be evaluated first as part of report-only mode and consider a staged deployment.
+> Make sure you have excluded emergency access accounts (Break Glass), On-Premises Synchronization Accounts and other user accounts which should be not applied to your Conditional Access baseline. Make sure, the described policies will be evaluated in report-only mode and consider a staged deployment.
 
 ## Block all access except to myWorkID when User Risk is High
 This policy will allow to block any cloud resource for a risky user but offers the opportunity to remediate the risk by using myWorkId.
