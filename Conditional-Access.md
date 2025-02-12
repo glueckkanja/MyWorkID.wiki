@@ -1,4 +1,4 @@
-We recommend to configure the following Conditional Access Policies to integrate myWorkID into the automated response of Microsoft Entra ID Protection and enforce authentication by phishing-resistant authentication method for a strong security baseline of self-services of the user identitiy.
+We recommend to configure the following Conditional Access Policies to integrate myWorkID into the automated response of Microsoft Entra ID Protection and enforce authentication by phishing-resistant authentication method for a strong security baseline of self-services of the user identity.
 
 > [!CAUTION]
 > Make sure you have excluded emergency access accounts (Break Glass), On-Premises Synchronization Accounts and other user accounts which should be not applied to your Conditional Access baseline. Make sure, the described policies will be evaluated in report-only mode and consider a staged deployment.
@@ -36,8 +36,8 @@ This policy will require phishing-resistant authentication methods to sign-in to
 1. Give your policy a name, for example: _"Require unphishable authentication method for myWorkID"_
 1. Under **Assignments**, select **Users or workload identities**.
    1. Under **Include**, select **All users**.
-   > [!TIP]
-   > We are not recommending to exclude your organization's emergency access or any other service accounts from this policy. They should be not in scope of using myWorkID.
+> [!TIP]
+> We are not recommending to exclude your organization's emergency access or any other service accounts from this policy. They should be not in scope of using myWorkID.
 1. Under **Target resources** > **Resources (formerly cloud apps)** > **Include**, select **Select resources**.
    1. Click on **Select** to choose the myWorkID WebApp frontend app (Default name: ar-myWorkID-frontend)
    <img width="1053" alt="image" src="https://github.com/user-attachments/assets/2fb9866b-7474-447f-89ee-eadbe0e7dd09" />
@@ -52,7 +52,7 @@ This policy will require phishing-resistant authentication methods to sign-in to
 After administrators confirm the settings using [report-only mode](howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
 
 ## Authentication Context (optional)
-As already mentoined, myWorkID supports integration to trigger Conditional Access Policies based on the various authentication context for self service requests in the portal (e.g., request Temporary Access Pass and performing User Verificiation). Design your own policies based on organizational or security requirements. For example, require compliant device for requesting Tempoary Access Pass or dismiss user risk).
+As already mentioned, myWorkID supports integration to Conditional Access authentication context for self service requests in the portal (e.g., request Temporary Access Pass and performing User Verification). Design your own policies based on organizational or security requirements. For example, require compliant device for requesting Temporary Access Pass or dismiss user risk).
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 1. Browse to **Protection** > **Conditional Access** > **Policies**.
