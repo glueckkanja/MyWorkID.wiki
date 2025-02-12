@@ -98,4 +98,4 @@ If you already have an existing resource group and can't create a new one with t
 terraform import "azurerm_resource_group.main" "/subscriptions/YOURSUBSCRIPTIONID/resourceGroups/YOUR-RESOURCEGROUPNAME
 ```
 
-**Next step: [Custom Domain](./Custom-Domain)**
+**Next step: [Conditional Access](./Conditional-Access)**
