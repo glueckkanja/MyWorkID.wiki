@@ -27,13 +27,13 @@ This policy will allow to block any cloud resource for a risky user but offers t
 
 After administrators confirm the settings using [report-only mode](howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
 
-## Require unphishable authentication method for myWorkID
+## Require phishing-resistant authentication method for myWorkID
 This policy will require phishing-resistant authentication methods to sign-in to myWorkID.
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 1. Browse to **Protection** > **Conditional Access** > **Policies**.
 1. Select **New policy**.
-1. Give your policy a name, for example: _"Require unphishable authentication method for myWorkID"_
+1. Give your policy a name, for example: _"Require phishing-resistant authentication method for myWorkID"_
 1. Under **Assignments**, select **Users or workload identities**.
    1. Under **Include**, select **All users**.
 > [!TIP]
