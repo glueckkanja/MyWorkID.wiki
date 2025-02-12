@@ -68,3 +68,6 @@ As already mentioned, myWorkID supports integration to Conditional Access authen
    1. Select **Select**.
 1. Confirm your settings and set **Enable policy** to **Report-only**.
 1. Select **Create** to create to enable your policy.
+
+
+**Next step: [Custom Domain](./Custom-Domain)**
