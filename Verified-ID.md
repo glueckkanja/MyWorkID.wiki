@@ -23,7 +23,7 @@ Your users needs to be assigned the role "Attribute Definition Administrator" to
 1. https://entra.microsoft.com/#view/Microsoft_AAD_IAM/CustomAttributesCatalogAttributeSetsBlade
 1. Select **Add attribute set** and add \
    Attribute set name: **myWorkID** \
-   Description: **Verify personeel through MyWordID**
+   Description: **Verify personnel through MyWordID**
 1. Select the newly created attribute set and **Add attribute** \
    Attribute name: **lastVerifiedFaceCheck** \
    Description: **The last time when the person has verified itself**
