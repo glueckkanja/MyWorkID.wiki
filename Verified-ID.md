@@ -26,7 +26,7 @@ Your users needs to be assigned the role "Attribute Definition Administrator" to
    Description: **Verify personnel through MyWordID**
 1. Select the newly created attribute set and **Add attribute** \
    Attribute name: **lastVerifiedFaceCheck** \
-   Description: **The last time when the person has verified itself**
+   Description: **The last time when the person has verified itself** \
    Data type: **string** \
    Allow multiple values to be assigned: **No** \
    Only allow predefined values to be assigned: **No**
