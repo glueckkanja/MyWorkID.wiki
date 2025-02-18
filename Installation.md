@@ -74,6 +74,7 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | resource_group_name                              | Resource Group to host myWorkID                                                                                                              | rg-myWorkID              |
 | resource_location                                | Location to host myWorkID                                                                                                                    | westeurope               |
 | api_name                                         | Name of the AppService that hosts the api. Note this has to be **globally** unique.                                                          |                          |
+| custom_domain | If you plan to use a custom URL for MyWorkID | `[""]`
 | backed_appreg_name                               |                                                                                                                                              | ar-myWorkID-backend      |
 | frontend_appreg_name                             |                                                                                                                                              | ar-myWorkID-frontend     |
 | dismiss_user_risk_auth_context_id                | AuthContext Id configured that is challenged for the dismissUser action                                                                      | c1                       |
