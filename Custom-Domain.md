@@ -1,7 +1,7 @@
 ## Add a custom domain
 
 > [!IMPORTANT]
-> You **must** have set the terraform variable **custom_redirect_url**, otherwise the redirect URI ist no correctly configured
+> You **must** have set the terraform variable **custom_domain**, otherwise the redirect URI ist no correctly configured
 
 1. In the Azure portal select the **Web App**
 1. In the tab **Custom domains** and click **+ Add custom domain**
