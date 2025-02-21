@@ -7,15 +7,15 @@ Signin to the [Azure portal](https://portal.azure.com) and start the Azure Cloud
 
 ## Get myWorkID
 
-Download the latest release of [myWorkID](https://github.com/glueckkanja/my-work-id/releases) and upload the zip file to you Azure Cloud Shell environment.
+Download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
 
 ![image](https://github.com/user-attachments/assets/4a4cb9ec-5869-4ba4-91ec-d9704c88df2b)
 
 Clone the repository using git.
 
 ```powershell
-git clone https://github.com/glueckkanja/my-work-id
-cd ~/my-work-id/terraform
+git clone https://github.com/glueckkanja/MyWorkID/
+cd ~/MyWorkID/terraform
 ```
 
 ## Terraform Backend
