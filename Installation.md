@@ -5,17 +5,32 @@ Signin to the [Azure portal](https://portal.azure.com) and start the Azure Cloud
 
 ![image](https://github.com/user-attachments/assets/19ab524c-6d57-44b3-bd50-d4c5413dac0a)
 
-## Get myWorkID
+## Get MyWorkID
 
-Download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
+There are two parts to MyWorkID.
 
-![image](https://github.com/user-attachments/assets/4a4cb9ec-5869-4ba4-91ec-d9704c88df2b)
+1. The GitHub repository that contains the Terraform definition, which is required to deploy the Azure resources for MyWorkID
+1. The binaries that will be deployed to the Web App
+
+### Terraform code
 
 Clone the repository using git.
 
 ```powershell
 git clone https://github.com/glueckkanja/MyWorkID/
 cd ~/MyWorkID/terraform
+```
+
+### Latest release binaries
+
+Manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
+
+![image](https://github.com/user-attachments/assets/4a4cb9ec-5869-4ba4-91ec-d9704c88df2b)
+
+Alternatively you can also run the following one-liner in your Azure Cloud Shell.
+
+```powershell
+$projectInfo = Invoke-RestMethod https://api.github.com/repos/glueckkanja/MyWorkID/releases/latest | Select-Object -ExpandProperty assets ; Invoke-WebRequest $projectInfo.browser_download_url -OutFile $projectInfo.name; Write-Output "Downloaded file to ($PWD/$($projectInfo.name))`nUse this path for parameter `"binaries_zip_path`""
 ```
 
 ## Terraform Backend
