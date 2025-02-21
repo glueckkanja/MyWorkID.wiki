@@ -24,7 +24,7 @@ cd ~/MyWorkID/terraform
 ### Latest release binaries
 
 Manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
-
+![image](https://github.com/user-attachments/assets/0b22fd16-e5fd-43f3-90fe-783ed11139c3)
 ![image](https://github.com/user-attachments/assets/4a4cb9ec-5869-4ba4-91ec-d9704c88df2b)
 
 Alternatively you can also run the following one-liner in your Azure Cloud Shell.
@@ -35,7 +35,7 @@ $projectInfo = Invoke-RestMethod https://api.github.com/repos/glueckkanja/MyWork
 
 ## Terraform Backend
 
-To deploy the required resources in your tenant you must use Terraform. One of the requirements to do this in a safe and repeatable way is to create a Terraform backend storage. This will store all configuration settings for you, making it easier to run an update in a few month, without recreating all settings again. For this you need to create an Azure Storage account to store the data.
+To deploy the required resources in your tenant you must use Terraform. One of the requirements to do this in a safe and repeatable way is to create a Terraform backend storage. This will store all configuration settings for you, making it easier to run an update in a few months, without recreating all settings again. For this you need to create an Azure Storage account to store the data.
 
 1. Create a Resource Group to store the terraform configuration (e.g. **rg-myworkid-terraform**)
 1. Create a new locally-redundant Storage Account. The name must be globally unique.
