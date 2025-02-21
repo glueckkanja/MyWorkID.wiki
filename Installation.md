@@ -43,7 +43,7 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 1. Assign your user the Azure role **Storage Blob Data Owner** on the scope of the storage account
 1. Open to the Cloud Shell and switch to the terraform directory
    ```
-   cd ~/my-work-id/terraform
+   cd ~/MyWorkID/terraform
    ```
 1. Create a backend.tf file according to the example, but replace the values with the ones from your environment.
    ```sh
