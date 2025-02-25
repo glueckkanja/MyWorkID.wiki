@@ -78,7 +78,6 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 1. Copy the **config.auto.tfvars.sample** to to e.g. **config.auto.tfvars** and change the configuration as needed.
 > [!IMPORTANT]
 > Modify the variables to match **your** environment.
-2. Run `terraform apply`. Review the proposed changes and approve them by typing yes and press enter to start the installation.
 
 ### Settings
 
@@ -106,7 +105,11 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 > [!CAUTION]
 > If **skip_actions_requiring_global_admin** ever was set to **false** a change to **true** will result in the previously set permissions being removed.
 
-#### Troubleshooting
+### Apply configuration
+
+2. Run `terraform apply`. Review the proposed changes and approve them by typing yes and press enter to start the installation.
+
+### Troubleshooting
 
 If you already have an existing resource group and can't create a new one with terraform please run the following command to import the existing resource group into the terraform configuration
 
