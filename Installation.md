@@ -88,7 +88,8 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | subscription_id                                  | Subscription Id to host myWorkID                                                                                                             |                          |
 | resource_group_name                              | Resource Group to host myWorkID                                                                                                              | rg-myWorkID              |
 | resource_location                                | Location to host myWorkID                                                                                                                    | westeurope               |
-| api_name                                         | Name of the AppService that hosts the api. Note this has to be **globally** unique.                                                          |                          |
+| api_name                                         | Name of the AppService that hosts the api. Note this has to be **globally** unique.                                                          |
+| binaries_zip_path                                | Full path where binaries are located. e.g. `/home/user/binaries_v2025.2.1.zip` |
 | custom_domain | If you plan to use a custom URL for MyWorkID | `[""]`
 | backed_appreg_name                               |                                                                                                                                              | ar-myWorkID-backend      |
 | frontend_appreg_name                             |                                                                                                                                              | ar-myWorkID-frontend     |
@@ -97,7 +98,6 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | reset_password_auth_context_id                   | AuthContext Id configured that is challenged for the resetPassword action                                                                    | c1                       |
 | skip_creation_backend_access_groups | Skip the creation of Entra ID security groups | false |
 | skip_actions_requiring_global_admin              | Skip actions that require global admin permissions. If set to true you will have to set some settings, like the permission grants, manually. | false                    |
-| binaries_zip_path                                | Full path where binaries are located.                                                                                                        |                          |
 | verified_id_jwt_signing_key_secret_name          | KeyVault secret name for the signing key of the jwt used int the verifiedId callback                                                         | VerifiedId-JwtSigningKey |
 | verified_id_decentralized_identifier_secret_name | KeyVault secret name for the [decentralized identifier]((https://learn.microsoft.com/en-us/entra/verified-id/verifiable-credentials-configure-verifier#gather-tenant-details-to-set-up-your-sample-application)) of the tenant                                                                          | VerifiedId-DecentralizedIdentifier   |
 | verified_id_verify_security_attribute_set        | The name of the custom security attribute set where the last verified date should be stored.                                                 | myWorkID                 |
