@@ -1,3 +1,12 @@
+## Entra ID - Activate "Authentication Administrator" role
+
+If you have not yet used the "Authentication Administrator" role it must be activated. Sadly there is a [reported bug](https://github.com/hashicorp/terraform-provider-azuread/issues/1526) in the Terraform Entra ID provider that prevents the role to get enabled by the provider itself. For the time being you must enable the role manually using Microsoft Graph.
+
+```powershell
+Connect-MgGraph -Identity -NoWelcome
+New-MgDirectoryRole -RoleTemplateId c4e39bd9-1100-46d3-8c65-fb160da0071f
+```
+
 ## Entra ID - Authentication methods
 
 If you want to allow your users to create a Temporary Access Pass you must enable this authentication method in Entra ID.
