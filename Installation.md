@@ -10,7 +10,7 @@ Signin to the [Azure portal](https://portal.azure.com) and start the Azure Cloud
 There are two parts to MyWorkID.
 
 1. The GitHub repository that contains the Terraform definition, which is required to deploy the Azure resources for MyWorkID
-1. The binaries that will be deployed to the Web App
+1. The binaries that will be deployed to the Web App. You can choose to either use them directly from this GitHub repository including automatic updates or download and deploy them manually.
 
 ### Terraform code
 
@@ -23,10 +23,13 @@ cd ~/MyWorkID/terraform
 
 ### Latest release binaries
 
+> [!NOTE]  
+> Only necessary if you don't use the auto-update functionality
+
 You can run the following PowerShell one-liner in your Azure Cloud Shell to download the latest version of MyWorkID.
 
 ```powershell
-$projectInfo = Invoke-RestMethod https://api.github.com/repos/glueckkanja/MyWorkID/releases/latest | Select-Object -ExpandProperty assets ; Invoke-WebRequest $projectInfo.browser_download_url -OutFile $projectInfo.name; Write-Output "Downloaded file to ($PWD/$($projectInfo.name))`nUse this path for parameter `"binaries_zip_path`""
+Invoke-WebRequest "https://github.com/glueckkanja/MyWorkID/releases/latest/download/binaries.zip" -OutFile "~/binaries.zip"; Write-Output "Downloaded file to ($PWD/binaries.zip)`nUse this path for parameter `"binaries_zip_path`""
 ```
 
 If you prefer, you can also manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
