@@ -5,7 +5,7 @@ Signin to the [Azure portal](https://portal.azure.com) and start the Azure Cloud
 
 ![image](https://github.com/user-attachments/assets/19ab524c-6d57-44b3-bd50-d4c5413dac0a)
 
-## Get MyWorkID
+## Download MyWorkID
 
 There are two parts to MyWorkID.
 
@@ -23,15 +23,15 @@ cd ~/MyWorkID/terraform
 
 ### Latest release binaries
 
-Manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
-![image](https://github.com/user-attachments/assets/0b22fd16-e5fd-43f3-90fe-783ed11139c3)
-![image](https://github.com/user-attachments/assets/4a4cb9ec-5869-4ba4-91ec-d9704c88df2b)
-
-Alternatively you can also run the following one-liner in your Azure Cloud Shell.
+You can run the following PowerShell one-liner in your Azure Cloud Shell to download the latest version of MyWorkID.
 
 ```powershell
 $projectInfo = Invoke-RestMethod https://api.github.com/repos/glueckkanja/MyWorkID/releases/latest | Select-Object -ExpandProperty assets ; Invoke-WebRequest $projectInfo.browser_download_url -OutFile $projectInfo.name; Write-Output "Downloaded file to ($PWD/$($projectInfo.name))`nUse this path for parameter `"binaries_zip_path`""
 ```
+
+If you prefer, you can also manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
+![image](https://github.com/user-attachments/assets/0b22fd16-e5fd-43f3-90fe-783ed11139c3)
+![image](https://github.com/user-attachments/assets/4a4cb9ec-5869-4ba4-91ec-d9704c88df2b)
 
 ## Terraform Backend
 
