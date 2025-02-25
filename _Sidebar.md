@@ -5,3 +5,4 @@
 ### [Optional: Custom domain](https://github.com/glueckkanja/MyWorkID/wiki/Custom-Domain)
 ### [Optional: Verified ID](https://github.com/glueckkanja/MyWorkID/wiki/Verified-ID)
 ### [Final setup steps](https://github.com/glueckkanja/MyWorkID/wiki/Final-steps)
+### [Known error messages](https://github.com/glueckkanja/MyWorkID/wiki/Known-error-messages)
