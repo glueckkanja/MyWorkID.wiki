@@ -120,7 +120,7 @@ Invoke-WebRequest "https://github.com/glueckkanja/MyWorkID/releases/latest/downl
 
 If you prefer, you can also manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
 
-2. Deploy the binaries.zip to your web app
+2. Deploy the binaries.zip to your web app. Use `terraform output -raw update_commands` to generate the command for your environment
 
 ```sh
 az webapp deployment source config-zip --resource-group 'YOUR_RESOURCEGROUP' --name 'YOUR_WEBAPPNAME' --src binaries.zip
