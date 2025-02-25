@@ -21,21 +21,6 @@ git clone https://github.com/glueckkanja/MyWorkID/
 cd ~/MyWorkID/terraform
 ```
 
-### Latest release binaries
-
-> [!NOTE]  
-> Only necessary if you don't use the auto-update functionality
-
-You can run the following PowerShell one-liner in your Azure Cloud Shell to download the latest version of MyWorkID.
-
-```powershell
-Invoke-WebRequest "https://github.com/glueckkanja/MyWorkID/releases/latest/download/binaries.zip" -OutFile "~/binaries.zip"; Write-Output "Downloaded file to ($PWD/binaries.zip)`nUse this path for parameter `"binaries_zip_path`""
-```
-
-If you prefer, you can also manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
-![image](https://github.com/user-attachments/assets/0b22fd16-e5fd-43f3-90fe-783ed11139c3)
-![image](https://github.com/user-attachments/assets/4a4cb9ec-5869-4ba4-91ec-d9704c88df2b)
-
 ## Terraform Backend
 
 To deploy the required resources in your tenant you must use Terraform. One of the requirements to do this in a safe and repeatable way is to create a Terraform backend storage. This will store all configuration settings for you, making it easier to run an update in a few months, without recreating all settings again. For this you need to create an Azure Storage account to store the data.
@@ -112,6 +97,8 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 
 2. Run `terraform apply`. Review the proposed changes and approve them by typing yes and press enter to start the installation.
 
+If you are using the auto-update mechanism you can move on to the next step **[Conditional Access](./Conditional-Access)**. Otherwise keep reading...
+
 ### Troubleshooting
 
 If you already have an existing resource group and can't create a new one with terraform please run the following command to import the existing resource group into the terraform configuration
@@ -120,4 +107,26 @@ If you already have an existing resource group and can't create a new one with t
 terraform import "azurerm_resource_group.main" "/subscriptions/YOURSUBSCRIPTIONID/resourceGroups/YOUR-RESOURCEGROUPNAME
 ```
 
-**Next step: [Conditional Access](./Conditional-Access)**
+### Deploy binaries
+
+> [!NOTE]  
+> Only necessary if you don't use the auto-update functionality
+
+1. You can run the following PowerShell one-liner in your Azure Cloud Shell to download the latest version of MyWorkID.
+
+```powershell
+Invoke-WebRequest "https://github.com/glueckkanja/MyWorkID/releases/latest/download/binaries.zip" -OutFile "~/binaries.zip"; Write-Output "Downloaded file to ($PWD/binaries.zip)`nUse this path for parameter `"binaries_zip_path`""
+```
+
+If you prefer, you can also manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
+
+2. Deploy the binaries.zip to your web app
+
+```sh
+az webapp deployment source config-zip --resource-group 'YOUR_RESOURCEGROUP' --name 'YOUR_WEBAPPNAME' --src binaries.zip
+az webapp restart --resource-group 'YOUR_RESOURCEGROUP' --name 'YOUR_WEBAPPNAME'
+```
+
+### Next step
+
+**[Conditional Access](./Conditional-Access)**
