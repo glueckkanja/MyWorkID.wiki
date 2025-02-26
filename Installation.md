@@ -128,7 +128,7 @@ az webapp restart --resource-group 'YOUR_RESOURCEGROUP' --name 'YOUR_WEBAPPNAME'
 ```
 
 > [!CAUTION]
-> If you change **enable_auto_update** at a later point after the initial deployment, the WebApp [must be recreated](https://learn.microsoft.com/en-us/azure/app-service/deploy-run-package#run-from-external-url-instead) and all permissions must be re-granted since the system assigned managed identity is delete as part of the recreation.
+> If you change **enable_auto_update** at a later point after the initial deployment, the WebApp [must be recreated](https://learn.microsoft.com/en-us/azure/app-service/deploy-run-package#run-from-external-url-instead) and all permissions must be re-granted since the system assigned managed identity is deleted as part of the recreation.
 
 ### Next step
 
