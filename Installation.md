@@ -76,7 +76,7 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | resource_group_name                              | Resource Group to host myWorkID                                                                                                              | rg-myWorkID              |
 | resource_location                                | Location to host myWorkID                                                                                                                    | westeurope               |
 | api_name                                         | Name of the AppService that hosts the api. Note this has to be **globally** unique.                                                          |
-| binaries_zip_path                                | Full path where binaries are located. e.g. `/home/user/binaries_v2025.2.1.zip` |
+| enable_auto_update | Automatically update MyWorkID binaries from the latest GitHub release. If set to false the binaries have to deployed manually | true | 
 | custom_domain | If you plan to use a custom URL for MyWorkID | `[""]`
 | backed_appreg_name                               |                                                                                                                                              | ar-myWorkID-backend      |
 | frontend_appreg_name                             |                                                                                                                                              | ar-myWorkID-frontend     |
@@ -110,22 +110,25 @@ terraform import "azurerm_resource_group.main" "/subscriptions/YOURSUBSCRIPTIONI
 ### Deploy binaries
 
 > [!NOTE]  
-> Only necessary if you don't use the auto-update functionality
+> Only necessary if you don't use the auto-update functionality (**enable_auto_update** = false)
 
 1. You can run the following PowerShell one-liner in your Azure Cloud Shell to download the latest version of MyWorkID.
 
 ```powershell
-Invoke-WebRequest "https://github.com/glueckkanja/MyWorkID/releases/latest/download/binaries.zip" -OutFile "~/binaries.zip"; Write-Output "Downloaded file to ($PWD/binaries.zip)`nUse this path for parameter `"binaries_zip_path`""
+Invoke-WebRequest "https://github.com/glueckkanja/MyWorkID/releases/latest/download/binaries.zip" -OutFile "~/binaries.zip"
 ```
 
 If you prefer, you can also manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
 
-2. Deploy the binaries.zip to your web app. Use `terraform output -raw update_commands` to generate the command for your environment
+2. Deploy the binaries.zip to your web app. Use `terraform output -raw update_commands` to generate the command for your environment or change the variables manually
 
 ```sh
 az webapp deployment source config-zip --resource-group 'YOUR_RESOURCEGROUP' --name 'YOUR_WEBAPPNAME' --src binaries.zip
 az webapp restart --resource-group 'YOUR_RESOURCEGROUP' --name 'YOUR_WEBAPPNAME'
 ```
+
+> [!CAUTION]
+> If you change **enable_auto_update** at a later point after the initial deployment, the WebApp [must be recreated](https://learn.microsoft.com/en-us/azure/app-service/deploy-run-package#run-from-external-url-instead) and all permissions must be re-granted since the system assigned managed identity is delete as part of the recreation.
 
 ### Next step
 
