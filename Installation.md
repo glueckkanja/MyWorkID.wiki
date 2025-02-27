@@ -21,7 +21,20 @@ git clone https://github.com/glueckkanja/MyWorkID/
 cd ~/MyWorkID/terraform
 ```
 
-## Terraform Backend
+## Register Azure Resource Provider
+
+To deploy the required resources, some of the resource providers have to be manually registered.
+
+```sh
+az account set --subscription YOURSUBSCRIPTIONID
+az provider register --namespace Microsoft.ManagedIdentity --wait
+az provider register --namespace Microsoft.KeyVault --wait
+az provider register --namespace Microsoft.Web --wait
+az provider register --namespace Microsoft.Insights --wait
+az provider register --namespace Microsoft.OperationalInsights --wait
+```
+
+## Deploy Terraform Backend
 
 To deploy the required resources in your tenant you must use Terraform. One of the requirements to do this in a safe and repeatable way is to create a Terraform backend storage. This will store all configuration settings for you, making it easier to run an update in a few months, without recreating all settings again. For this you need to create an Azure Storage account to store the data.
 
