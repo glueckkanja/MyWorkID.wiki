@@ -85,14 +85,14 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | Parameter                                        | Description                                                                                                                                  | Default Value            |
 | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
 | tenant_id                                        | Your tenant id                                                                                                                               |                          |
-| subscription_id                                  | Subscription Id to host myWorkID                                                                                                             |                          |
-| resource_group_name                              | Resource Group to host myWorkID                                                                                                              | rg-myWorkID              |
-| resource_location                                | Location to host myWorkID                                                                                                                    | westeurope               |
+| subscription_id                                  | Subscription Id to host MyWorkID                                                                                                             |                          |
+| resource_group_name                              | Resource Group to host MyWorkID                                                                                                              | rg-MyWorkID              |
+| resource_location                                | Location to host MyWorkID                                                                                                                    | westeurope               |
 | api_name                                         | Name of the AppService that hosts the api. Note this has to be **globally** unique.                                                          |
 | enable_auto_update | Automatically update MyWorkID binaries from the latest GitHub release. If set to false the binaries have to deployed manually | true | 
 | custom_domain | If you plan to use a custom URL for MyWorkID | `[""]`
-| backed_appreg_name                               |                                                                                                                                              | ar-myWorkID-backend      |
-| frontend_appreg_name                             |                                                                                                                                              | ar-myWorkID-frontend     |
+| backed_appreg_name                               |                                                                                                                                              | ar-MyWorkID-backend      |
+| frontend_appreg_name                             |                                                                                                                                              | ar-MyWorkID-frontend     |
 | dismiss_user_risk_auth_context_id                | AuthContext Id configured that is challenged for the dismissUser action                                                                      | c1                       |
 | generate_tap_auth_context_id                     | AuthContext Id configured that is challenged for the generateTAP action                                                                      | c1                       |
 | reset_password_auth_context_id                   | AuthContext Id configured that is challenged for the resetPassword action                                                                    | c1                       |
@@ -100,7 +100,7 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | skip_actions_requiring_global_admin              | Skip actions that require global admin permissions. If set to true you will have to set some settings, like the permission grants, manually. | false                    |
 | verified_id_jwt_signing_key_secret_name          | KeyVault secret name for the signing key of the jwt used int the verifiedId callback                                                         | VerifiedId-JwtSigningKey |
 | verified_id_decentralized_identifier_secret_name | KeyVault secret name for the [decentralized identifier]((https://learn.microsoft.com/en-us/entra/verified-id/verifiable-credentials-configure-verifier#gather-tenant-details-to-set-up-your-sample-application)) of the tenant                                                                          | VerifiedId-DecentralizedIdentifier   |
-| verified_id_verify_security_attribute_set        | The name of the custom security attribute set where the last verified date should be stored.                                                 | myWorkID                 |
+| verified_id_verify_security_attribute_set        | The name of the custom security attribute set where the last verified date should be stored.                                                 | MyWorkID                 |
 | verified_id_verify_security_attribute            | The name of the custom security attribute where the last verified date should be stored.                                                     | lastVerifiedFaceCheck    |
 
 > [!CAUTION]
@@ -131,7 +131,7 @@ terraform import "azurerm_resource_group.main" "/subscriptions/YOURSUBSCRIPTIONI
 Invoke-WebRequest "https://github.com/glueckkanja/MyWorkID/releases/latest/download/binaries.zip" -OutFile "~/binaries.zip"
 ```
 
-If you prefer, you can also manually download the latest release of [myWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
+If you prefer, you can also manually download the latest release of [MyWorkID](https://github.com/glueckkanja/MyWorkID/releases/latest) and upload the zip file to your Azure Cloud Shell environment.
 
 2. Deploy the binaries.zip to your web app. Use `terraform output -raw update_commands` to generate the command for your environment or change the variables manually
 
