@@ -1,20 +1,20 @@
-We recommend to configure the following Conditional Access Policies to integrate myWorkID into the automated response of Microsoft Entra ID Protection and enforce authentication by phishing-resistant authentication method for a strong security baseline of self-services of the user identity.
+We recommend to configure the following Conditional Access Policies to integrate MyWorkID into the automated response of Microsoft Entra ID Protection and enforce authentication by phishing-resistant authentication method for a strong security baseline of self-services of the user identity.
 
 > [!CAUTION]
 > Make sure you have excluded emergency access accounts (Break Glass), On-Premises Synchronization Accounts and other user accounts which should be not applied to your Conditional Access baseline. Make sure, the described policies will be evaluated in report-only mode and consider a staged deployment.
 
-## Block all access except to myWorkID when User Risk is High
-This policy will allow to block any cloud resource for a risky user but offers the opportunity to remediate the risk by using myWorkId.
+## Block all access except to MyWorkID when User Risk is High
+This policy will allow to block any cloud resource for a risky user but offers the opportunity to remediate the risk by using MyWorkId.
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 1. Browse to **Protection** > **Conditional Access** > **Policies**.
 1. Select **New policy**.
-1. Give your policy a name, for example _"Block all access except to myWorkID when User Risk is High"_
+1. Give your policy a name, for example _"Block all access except to MyWorkID when User Risk is High"_
 1. Under **Assignments**, select **Users or workload identities**.
    1. Under **Include**, select **All users**.
    1. Under **Exclude**, select **Users and groups** and choose your organization's emergency access or any other service accounts which must be excluded from user baseline policies.
 1. Under **Target resources** > **Resources (formerly cloud apps)** > **Include**, select **All resources (formerly 'All cloud apps')**.
-   1. Switch to **Exclude**, choose **Select resources** and click on **Select** to choose the myWorkID WebApp frontend app (Default name: ar-myWorkID-frontend)
+   1. Switch to **Exclude**, choose **Select resources** and click on **Select** to choose the MyWorkID WebApp frontend app (Default name: ar-MyWorkID-frontend)
 1. Under **Conditions** > **Sign-in risk**, set **Configure** to **Yes**. 
    1. Under **Select the sign-in risk level this policy will apply to**, select **High**. This would be our general advice and might be different for each organization or use case.
    1. Select **Done**.
@@ -27,19 +27,19 @@ This policy will allow to block any cloud resource for a risky user but offers t
 
 After administrators confirm the settings using [report-only mode](howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
 
-## Require phishing-resistant authentication method for myWorkID
-This policy will require phishing-resistant authentication methods to sign-in to myWorkID.
+## Require phishing-resistant authentication method for MyWorkID
+This policy will require phishing-resistant authentication methods to sign-in to MyWorkID.
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 1. Browse to **Protection** > **Conditional Access** > **Policies**.
 1. Select **New policy**.
-1. Give your policy a name, for example: _"Require phishing-resistant authentication method for myWorkID"_
+1. Give your policy a name, for example: _"Require phishing-resistant authentication method for MyWorkID"_
 1. Under **Assignments**, select **Users or workload identities**.
    1. Under **Include**, select **All users**.
 > [!TIP]
-> We are not recommending to exclude your organization's emergency access or any other service accounts from this policy. They should be not in scope of using myWorkID.
+> We are not recommending to exclude your organization's emergency access or any other service accounts from this policy. They should be not in scope of using MyWorkID.
 1. Under **Target resources** > **Resources (formerly cloud apps)** > **Include**, select **Select resources**.
-   1. Click on **Select** to choose the myWorkID WebApp frontend app (Default name: ar-myWorkID-frontend)
+   1. Click on **Select** to choose the MyWorkID WebApp frontend app (Default name: ar-MyWorkID-frontend)
    <img width="1053" alt="image" src="https://github.com/user-attachments/assets/2fb9866b-7474-447f-89ee-eadbe0e7dd09" />
 1. Under **Access controls** > **Grant**, select **Grant access**.
    1. Select **Require authentication strength**, then select the built-in **Phishing-resistant MFA** from the list.
@@ -52,12 +52,12 @@ This policy will require phishing-resistant authentication methods to sign-in to
 After administrators confirm the settings using [report-only mode](howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
 
 ## Authentication Context (optional)
-As already mentioned, myWorkID supports integration to Conditional Access authentication context for self service requests in the portal (e.g., request Temporary Access Pass and performing User Verification). Design your own policies based on organizational or security requirements. For example, require compliant device for requesting Temporary Access Pass or dismiss user risk).
+As already mentioned, MyWorkID supports integration to Conditional Access authentication context for self service requests in the portal (e.g., request Temporary Access Pass and performing User Verification). Design your own policies based on organizational or security requirements. For example, require compliant device for requesting Temporary Access Pass or dismiss user risk).
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Conditional Access Administrator](../role-based-access-control/permissions-reference.md#conditional-access-administrator).
 1. Browse to **Protection** > **Conditional Access** > **Policies**.
 1. Select **New policy**.
-1. Give your policy a name, for example _"Require compliant device for create TAP in myWorkId"_
+1. Give your policy a name, for example _"Require compliant device for create TAP in MyWorkId"_
 1. Under **Assignments**, select **Users or workload identities**.
    1. Under **Include**, select **All users**.
 1. Under **Target resources** > **Authentication Context** (instead of default, **Resources (formerly cloud apps)**)
