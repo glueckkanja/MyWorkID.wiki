@@ -1,4 +1,4 @@
-If you want to use the employee verification feature of myWorkID you need to setup a Microsoft Entra Verified ID instance. This is out of scope of this documentation but you can follow the ["Quick Microsoft Entra Verified ID setup"](https://learn.microsoft.com/en-us/entra/verified-id/verifiable-credentials-configure-tenant-quick)" documentation to get started.
+If you want to use the employee verification feature of MyWorkID you need to setup a Microsoft Entra Verified ID instance. This is out of scope of this documentation but you can follow the ["Quick Microsoft Entra Verified ID setup"](https://learn.microsoft.com/en-us/entra/verified-id/verifiable-credentials-configure-tenant-quick)" documentation to get started.
 
 For all subsequent steps we assume you have Verified ID setup in your tenant.
 
@@ -22,7 +22,7 @@ Your users needs to be assigned the role "Attribute Definition Administrator" to
 
 1. https://entra.microsoft.com/#view/Microsoft_AAD_IAM/CustomAttributesCatalogAttributeSetsBlade
 1. Select **Add attribute set** and add \
-   Attribute set name: **myWorkID** \
+   Attribute set name: **MyWorkID** \
    Description: **Verify personnel through MyWorkID**
 1. Select the newly created attribute set and **Add attribute** \
    Attribute name: **lastVerifiedFaceCheck** \
@@ -38,7 +38,7 @@ To allow the service desk to actually read this information you must assign them
 > [!NOTE]
 > The security group must be [role assignable](https://learn.microsoft.com/entra/identity/role-based-access-control/groups-create-eligible) in Entra ID
 
-1. Select **Roles and administrators** in the context of the attribute set **myWorkID**
+1. Select **Roles and administrators** in the context of the attribute set **MyWorkID**
 1. **Add assignments** and select the appropriate security group. This group must have the flag **Microsoft Entra roles can be assigned to the group** enabled
 
 **Next step: [Final setup steps](./Final-steps)**
