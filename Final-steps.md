@@ -5,14 +5,14 @@
 
 After the initial setup is done you must grant the required permissions to the Application registrations in Entra ID. 
 
-Search for "ar-myWorkID-frontend" and grant admin consent.
+Search for "ar-MyWorkID-frontend" and grant admin consent.
 
 ### Assign application roles
 
 > [!NOTE]
 > Only required if **skip_creation_backend_access_groups** is set to **true**
 
-Select the "ar-myWorkID-backend" in the Enterprise Applications, "Users and groups" and assign the security groups created earlier to the respective roles.
+Select the "ar-MyWorkID-backend" in the Enterprise Applications, "Users and groups" and assign the security groups created earlier to the respective roles.
 
 * sec - MyWorkID - Password Reset
 * sec - MyWorkID - Create TAP
