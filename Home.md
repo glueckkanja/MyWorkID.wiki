@@ -1,5 +1,4 @@
-![03-myworkid-repository-docs-banner](https://github.com/user-attachments/assets/b293ea8f-06e8-4b3f-8a6a-6859a8bb7a06)
-
+![03-myworkid-repository-docs-banner](https://github.com/user-attachments/assets/c91c716c-05dc-4cd7-b086-8c02bc22b293)
 
 [MyWorkID](https://www.glueckkanja.com/en/security/my-work-id/) empowers organizations to strengthen security while offering users greater flexibility in managing access and authentication. By integrating with Microsoft Entra ID, MyWorkID enables secure self-service solutions for handling compromised accounts, generating Temporary Access Passes (TAP), resetting passwords, and verifying user identities. Through the use of Conditional Access policies and authentication context, organizations can apply stringent security controls while allowing users to address risks in a controlled environment, ensuring both robust protection and a seamless user experience.
 
