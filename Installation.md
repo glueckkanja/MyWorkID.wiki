@@ -88,7 +88,7 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | subscription_id                                  | Subscription Id to host MyWorkID                                                                                                             |                          |
 | resource_group_name                              | Resource Group to host MyWorkID                                                                                                              | rg-MyWorkID              |
 | resource_location                                | Location to host MyWorkID                                                                                                                    | westeurope               |
-| api_name                                         | Name of the AppService that hosts the api. Note this has to be **globally** unique.                                                          |
+| api_name                                         | Name of the to be created AppService that hosts the api. Note this has to be **globally** unique and follow [Microsofts naming rules](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-name-rules#microsoftweb).                                                          |
 | enable_auto_update | Automatically update MyWorkID binaries from the latest GitHub release. If set to false the binaries have to deployed manually | true | 
 | custom_domain | If you plan to use a custom URL for MyWorkID | `[""]`
 | backed_appreg_name                               |                                                                                                                                              | ar-MyWorkID-backend      |
