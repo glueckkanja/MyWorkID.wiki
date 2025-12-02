@@ -102,6 +102,9 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | verified_id_decentralized_identifier_secret_name | KeyVault secret name for the [decentralized identifier]((https://learn.microsoft.com/en-us/entra/verified-id/verifiable-credentials-configure-verifier#gather-tenant-details-to-set-up-your-sample-application)) of the tenant                                                                          | VerifiedId-DecentralizedIdentifier   |
 | verified_id_verify_security_attribute_set        | The name of the custom security attribute set where the last verified date should be stored.                                                 | MyWorkID                 |
 | verified_id_verify_security_attribute            | The name of the custom security attribute where the last verified date should be stored.                                                     | lastVerifiedFaceCheck    |
+| verified_id_face_match_confidence_threshold      | Minimum face match confidence threshold (50-100) required for Verified ID face verification.                                                 | 70                       |
+| tap_lifetime_in_minutes                          | Lifetime in minutes for generated Temporary Access Passes. Graph API enforces 60-480 minutes. **Note:** Official Microsoft documentation may show different ranges (e.g., 10-43200), but the actual API validation requires 60-480. | 60                       |
+| tap_is_usable_once                               | Determines whether the generated TAP can be used only once. If true, the TAP becomes invalid after first use.                               | false                    |
 
 > [!CAUTION]
 > If **skip_actions_requiring_global_admin** ever was set to **false** a change to **true** will result in the previously set permissions being removed.
@@ -136,8 +139,8 @@ If you prefer, you can also manually download the latest release of [MyWorkID](h
 2. Deploy the binaries.zip to your web app. Use `terraform output -raw update_commands` to generate the command for your environment or change the variables manually
 
 ```sh
-az webapp deployment source config-zip --resource-group 'YOUR_RESOURCEGROUP' --name 'YOUR_WEBAPPNAME' --src binaries.zip
-az webapp restart --resource-group 'YOUR_RESOURCEGROUP' --name 'YOUR_WEBAPPNAME'
+az webapp deploy --resource-group 'YOUR_RESOURCEGROUP' --name 'YOUR_WEBAPPNAME' --src-path binaries.zip --type zip --restart true
+
 ```
 
 ### Next step
