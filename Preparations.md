@@ -29,7 +29,7 @@ MyWorkID uses [Entra Conditional Access authentication context](https://learn.mi
 ## Entra ID - Groups
 
 > [!NOTE]
-> This step is **optional** and only necessary if you don't want to create the groups automatically. This can be prevented by setting the skip_creation_backend_access_groups Terraform parameter to true (see next step [Installation](https://github.com/glueckkanja/MyWorkID/wiki/Installation)).
+> This step is **optional** and only necessary if you don't want to create the groups automatically. This can be prevented by setting the **skip_creation_backend_access_groups** Terraform parameter to **true** (see next step [Installation](https://github.com/glueckkanja/MyWorkID/wiki/Installation)).
 
 To map the created app roles to users it is required to use security groups in Entra ID. This way you can define which users can execute which action in MyWorkID. These can be dynamic groups. Be aware that as of March 2026 Entra does not support nested group memberships.
 
