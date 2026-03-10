@@ -1,7 +1,7 @@
 ## Entra ID Delegated Permissions
 
 > [!NOTE]
-> Only required if **skip_actions_requiring_global_admin** is set to **true**
+> Only required if **skip_actions_requiring_global_admin** is set to **true**. But you can add additional groups or replace the default groups with i.e. dynamic groups. Be aware that as of March 2026 Entra does not support nested group memberships.
 
 After the initial setup is done you must grant the required permissions to the Application registrations in Entra ID. 
 
