@@ -105,6 +105,7 @@ To deploy the required resources in your tenant you must use Terraform. One of t
 | verified_id_face_match_confidence_threshold      | Minimum face match confidence threshold (50-100) required for Verified ID face verification.                                                 | 70                       |
 | tap_lifetime_in_minutes                          | Lifetime in minutes for generated Temporary Access Passes. Graph API enforces 60-480 minutes. **Note:** Official Microsoft documentation may show different ranges (e.g., 10-43200), but the actual API validation requires 60-480. | 60                       |
 | tap_is_usable_once                               | Determines whether the generated TAP can be used only once. If true, the TAP becomes invalid after first use.                               | false                    |
+| max_dismissible_risk_level                       | Override for the maximum risk level a user may dismiss themselves. One of: Low, Medium, High. Defaults to Low when not set.            | Low                      |
 
 > [!CAUTION]
 > If **skip_actions_requiring_global_admin** ever was set to **false** a change to **true** will result in the previously set permissions being removed.
