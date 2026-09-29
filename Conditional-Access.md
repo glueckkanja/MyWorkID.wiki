@@ -27,6 +27,17 @@ This policy will allow to block any cloud resource for a risky user but offers t
 
 After administrators confirm the settings using [report-only mode](howto-conditional-access-insights-reporting.md), they can move the **Enable policy** toggle from **Report-only** to **On**.
 
+## Maximum Dismissible Risk Level
+
+The `max_dismissible_risk_level` setting controls the highest user risk level that users may dismiss themselves via MyWorkID self-service. If a user's current risk level exceeds this threshold, the dismiss option is disabled and the user must contact an administrator to have their risk cleared.
+
+> [!IMPORTANT]
+> The recommended default value is **Low**. This ensures that only low-severity risk detections are eligible for self-service remediation, while Medium and High risk events — which typically indicate more serious security incidents — require administrator involvement.
+
+This setting works in tandem with the Conditional Access policy above. Users blocked due to High user risk can still reach MyWorkID, but `max_dismissible_risk_level` governs whether they can resolve the risk themselves or must escalate to an administrator.
+
+You can configure this value via the `max_dismissible_risk_level` variable in your Terraform configuration (see [Installation](./Installation#settings)). Accepted values are `Low`, `Medium`, and `High`.
+
 ## Require phishing-resistant authentication method for MyWorkID
 This policy will require phishing-resistant authentication methods to sign-in to MyWorkID.
 
