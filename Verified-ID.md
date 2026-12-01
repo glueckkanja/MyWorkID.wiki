@@ -41,4 +41,29 @@ To allow the service desk to actually read this information you must assign them
 1. Select **Roles and administrators** in the context of the attribute set **MyWorkID**
 1. **Add assignments** and select the appropriate security group. This group must have the flag **Microsoft Entra roles can be assigned to the group** enabled
 
+## Require verification for sensitive actions (optional)
+
+By default the Verified ID face check is a standalone feature. You can additionally require users to complete a face check before they may perform the sensitive self-service actions **reset password**, **generate Temporary Access Pass** and **dismiss user risk**. The feature is disabled by default, so existing deployments are not affected.
+
+Configure it with the following variables in your `config.auto.tfvars` (see [Installation](./Installation)):
+
+| Variable | Description | Default |
+| --- | --- | --- |
+| require_recent_verified_id | Set to `true` to require a Verified ID face check before the sensitive actions above. | false |
+| verified_id_validity_in_minutes | How long (in minutes) a successful face check counts as recent. Only relevant if `require_recent_verified_id` is `true`. | not set |
+
+```hcl
+require_recent_verified_id      = true
+verified_id_validity_in_minutes = 1440
+```
+
+The time of the last successful face check is read from the custom security attribute configured via `verified_id_verify_security_attribute_set` and `verified_id_verify_security_attribute` (see [Entra Custom security attributes](#entra-custom-security-attributes)).
+
+### Validity window vs. per-action verification
+
+* **`verified_id_validity_in_minutes` > 0**: a face check unlocks all sensitive actions until the configured time has passed. For example, `1440` allows any of the actions for 24 hours after a successful check.
+* **Not set or `0`**: every action requires its own face check. The check is bound to the action it was started for and cannot be used for another one. It must be used within 10 minutes and is consumed by the action. If the action fails, the verification is given back so the user does not have to verify again.
+
+If a user performs an action without a valid verification, the API responds with HTTP 403 and the user is asked to verify first.
+
 **Next step: [Final setup steps](./Final-steps)**
