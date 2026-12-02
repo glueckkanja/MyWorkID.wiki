@@ -49,11 +49,11 @@ Configure it with the following variables in your `config.auto.tfvars` (see [Ins
 
 | Variable | Description | Default |
 | --- | --- | --- |
-| require_recent_verified_id | Set to `true` to require a Verified ID face check before the sensitive actions above. | false |
-| verified_id_validity_in_minutes | How long (in minutes) a successful face check counts as recent. Only relevant if `require_recent_verified_id` is `true`. | not set |
+| verified_id_requirement_enabled | Set to `true` to require a Verified ID face check before the sensitive actions above. | false |
+| verified_id_validity_in_minutes | How long (in minutes) a successful face check counts as recent. Only relevant if `verified_id_requirement_enabled` is `true`. | not set |
 
 ```hcl
-require_recent_verified_id      = true
+verified_id_requirement_enabled = true
 verified_id_validity_in_minutes = 1440
 ```
 
